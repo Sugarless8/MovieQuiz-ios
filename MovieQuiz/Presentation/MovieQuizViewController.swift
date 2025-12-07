@@ -1,7 +1,10 @@
 import UIKit
 
 final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
-
+    
+    private var isAnswering = false
+    private var statisticService: StatisticServiceProtocol = StatisticService()
+    private var alertPresenter = AlertPresenter()
     private var currentQuestionIndex = 0
     private var correctAnswers = 0
     private let definingBorderColor: (Bool) -> CGColor = {
@@ -34,26 +37,38 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
         filmImage.layer.borderWidth = 8
         filmImage.layer.cornerRadius = 20
         filmImage.layer.borderColor = definingBorderColor(isCorrect)
-        if isCorrect {correctAnswers += 1 }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {[weak self] in
+        if isCorrect { correctAnswers += 1 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
             self?.showNextQuestionOrResults()
+            self?.isAnswering = false
         }
     }
     
+    private func makeResultsMessage() -> String {
+        return """
+        Ваш результат: \(correctAnswers)/\(questionsAmount)
+        Количество сыгранных квизов: \(statisticService.gamesCount)
+        Рекорд: \(statisticService.bestGame.correct)/\(statisticService.bestGame.total) (\(statisticService.bestGame.date.dateTimeString))
+        Средняя точность: \(String(format: "%.2f", statisticService.totalAccuracy))%
+        """
+    }
+    
+    private func restartGame() {
+        currentQuestionIndex = 0
+        correctAnswers = 0
+        filmImage.layer.borderWidth = 0
+        questionFactory?.requestNextQuestion()
+    }
+    
     private func showResult(result: QuizResultsViewModel) {
-        let alert = UIAlertController(
-            title: result.title,
-            message: result.text,
-            preferredStyle: .alert)
-        
-        let action = UIAlertAction(title: result.buttonText, style: .default) {[weak self] _ in
-            guard let self else { return }
-            self.currentQuestionIndex = 0
-            self.correctAnswers = 0
-            self.questionFactory?.requestNextQuestion()
+        statisticService.store(correct: correctAnswers, total: questionsAmount)
+        let message = makeResultsMessage()
+        let model = AlertModel(title: result.title, message: message, buttonText: result.buttonText) { [weak self] in
+            self?.restartGame()
         }
-        alert.addAction(action)
-        present(alert, animated: true)
+        
+        alertPresenter.show(in: self, model: model)
+        
     }
     
     private func showNextQuestionOrResults() {
@@ -69,17 +84,20 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
         } else {
             currentQuestionIndex += 1
             questionFactory?.requestNextQuestion()
-            }
         }
+    }
+    // MARK: - Outlets
     
     @IBOutlet private var questionLabel: UILabel!
     @IBOutlet private var indexOfQuestion: UILabel!
     @IBOutlet private var questionRating: UILabel!
     @IBOutlet private var filmImage: UIImageView!
     
+    // MARK: - viewDidLoad
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        statisticService = StatisticService()
         let factory = QuestionFactory()
         factory.delegate = self
         questionFactory = factory
@@ -90,20 +108,23 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     func didReceiveNextQuestion(question: QuizQuestion?) {
         guard let question else { return }
 
-            currentQuestion = question
-            let viewModel = convert(model: question)
-            DispatchQueue.main.async { [weak self] in
-                self?.show(quiz: viewModel)
-            }
+        currentQuestion = question
+        let viewModel = convert(model: question)
+        DispatchQueue.main.async { [weak self] in
+            self?.show(quiz: viewModel)
+        }
     }
         
+    // MARK: - Buttons
+    
     @IBAction private func positiveAnswer(_ sender: Any) {
-        guard let currentQuestion else { return }
+        guard let currentQuestion, !isAnswering else { return }
+        isAnswering = true
         showAnswerResult(isCorrect: currentQuestion.correctAnswer == true)
     }
     @IBAction private func negativeAnswer(_ sender: Any) {
-        guard let currentQuestion = currentQuestion else { return }
+        guard let currentQuestion, !isAnswering else { return }
+        isAnswering = true
         showAnswerResult(isCorrect: currentQuestion.correctAnswer == false)
     }
 }
-
