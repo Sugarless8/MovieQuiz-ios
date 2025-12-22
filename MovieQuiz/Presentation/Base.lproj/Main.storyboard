@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
     <device id="retina6_1" orientation="portrait" appearance="dark"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -102,6 +102,9 @@
                                     </stackView>
                                 </subviews>
                             </stackView>
+                            <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="eo8-Dh-IBc">
+                                <rect key="frame" x="197" y="438" width="20" height="20"/>
+                            </activityIndicatorView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" name="YP Black"/>
@@ -109,10 +112,13 @@
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="n7S-5V-MLn" secondAttribute="trailing" constant="20" id="2wb-Rf-pQP"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="top" secondItem="n7S-5V-MLn" secondAttribute="top" constant="10" id="ZxV-gX-WVl"/>
                             <constraint firstItem="n7S-5V-MLn" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="20" id="dPk-pd-oZA"/>
+                            <constraint firstItem="eo8-Dh-IBc" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="uDj-4J-Rqp"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" relation="lessThanOrEqual" secondItem="n7S-5V-MLn" secondAttribute="bottom" id="vLO-yR-LuH"/>
+                            <constraint firstItem="eo8-Dh-IBc" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="wPM-ya-jNP"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="activityIndicator" destination="eo8-Dh-IBc" id="PCs-xk-yrp"/>
                         <outlet property="filmImage" destination="I3h-Z4-GTN" id="cgL-2x-MqH"/>
                         <outlet property="indexOfQuestion" destination="XVe-XP-VPf" id="Gc6-jv-8Qj"/>
                         <outlet property="questionLabel" destination="iEv-Jq-1dD" id="Uiy-F7-wmp"/>
