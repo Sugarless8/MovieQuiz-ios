@@ -5,23 +5,14 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     private var isAnswering = false
     private var statisticService: StatisticServiceProtocol = StatisticService()
     private var alertPresenter = AlertPresenter()
-    private var currentQuestionIndex = 0
     private var correctAnswers = 0
     private let definingBorderColor: (Bool) -> CGColor = {
         $0 ? UIColor.ypGreen.cgColor : UIColor.ypRed.cgColor
     }
-    
-    private let questionsAmount: Int = 10
+    private let presenter = MovieQuizPresenter()
     private var questionFactory: QuestionFactoryProtocol?
     private var currentQuestion: QuizQuestion?
     
-    private func convert(model: QuizQuestion) -> QuizStepViewModel {
-        return QuizStepViewModel(
-            image: UIImage(data: model.image) ?? UIImage(),
-            text: model.text,
-            questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)"
-        )
-    }
     
     private func show(quiz: QuizStepViewModel) {
         filmImage.image = quiz.image
@@ -46,7 +37,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     
     private func makeResultsMessage() -> String {
         return """
-        Ваш результат: \(correctAnswers)/\(questionsAmount)
+        Ваш результат: \(correctAnswers)/\(presenter.questionsAmount)
         Количество сыгранных квизов: \(statisticService.gamesCount)
         Рекорд: \(statisticService.bestGame.correct)/\(statisticService.bestGame.total) (\(statisticService.bestGame.date.dateTimeString))
         Средняя точность: \(String(format: "%.2f", statisticService.totalAccuracy))%
@@ -54,14 +45,14 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     }
     
     private func restartGame() {
-        currentQuestionIndex = 0
+        presenter.currentQuestionIndex = 0
         correctAnswers = 0
         filmImage.layer.borderWidth = 0
         questionFactory?.requestNextQuestion()
     }
     
     private func showResult(result: QuizResultsViewModel) {
-        statisticService.store(correct: correctAnswers, total: questionsAmount)
+        statisticService.store(correct: correctAnswers, total: presenter.questionsAmount)
         let message = makeResultsMessage()
         let model = AlertModel(title: result.title, message: message, buttonText: result.buttonText) { [weak self] in
             self?.restartGame()
@@ -72,17 +63,17 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     }
     
     private func showNextQuestionOrResults() {
-        if currentQuestionIndex == questionsAmount - 1 {
-            let text = correctAnswers == questionsAmount ?
+        if presenter.isLastQuestion () {
+            let text = correctAnswers == presenter.questionsAmount ?
                         "Поздравляем, вы ответили на 10 из 10!" :
-                        "Вы ответили на \(correctAnswers) из \(questionsAmount), попробуйте ещё раз!"
+            "Вы ответили на \(correctAnswers) из \(presenter.questionsAmount), попробуйте ещё раз!"
             let viewModel = QuizResultsViewModel(
                 title: "Этот раунд окончен!",
                 text: text,
                 buttonText: "Сыграть ещё раз")
             showResult(result: viewModel)
         } else {
-            currentQuestionIndex += 1
+            presenter.switchToNextQuestion()
             questionFactory?.requestNextQuestion()
         }
     }
@@ -106,7 +97,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
                                    buttonText: "Попробовать еще раз") { [weak self] in
                 guard let self = self else { return }
                 
-                self.currentQuestionIndex = 0
+            self.presenter.resetQuestionIndex()
                 self.correctAnswers = 0
                 
                 self.questionFactory?.requestNextQuestion()
@@ -140,7 +131,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
         guard let question else { return }
 
         currentQuestion = question
-        let viewModel = convert(model: question)
+        let viewModel = presenter.convert(model: question)
         DispatchQueue.main.async { [weak self] in
             self?.show(quiz: viewModel)
         }

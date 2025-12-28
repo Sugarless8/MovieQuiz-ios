@@ -22,9 +22,9 @@ final class QuestionFactory: QuestionFactoryProtocol {
             }
             
             let rating = Float(movie.rating) ?? 0
-            let randomRating = Float.random(in: 2...9)
-            let text = "Рейтинг этого фильма больше чем \(Int(randomRating))?"
-            let correctAnswer = rating > randomRating
+            let randomRating = Int.random(in: 2...9)
+            let text = "Рейтинг этого фильма больше чем \(randomRating)?"
+            let correctAnswer = rating > Float(randomRating)
             let question = QuizQuestion(image: imageData,
                                         text: text,
                                         correctAnswer: correctAnswer)
