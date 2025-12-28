@@ -77,7 +77,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                                 <connections>
-                                                    <action selector="negativeAnswer:" destination="BYZ-38-t0r" eventType="touchUpInside" id="kmP-PW-yz1"/>
+                                                    <action selector="noButtonClicked:" destination="BYZ-38-t0r" eventType="touchUpInside" id="FPf-bK-FJm"/>
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mG3-pA-jkT" userLabel="Yes button">
@@ -95,7 +95,7 @@
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
                                                 <connections>
-                                                    <action selector="positiveAnswer:" destination="BYZ-38-t0r" eventType="touchUpInside" id="lUi-zC-IYl"/>
+                                                    <action selector="yesButtonClicked:" destination="BYZ-38-t0r" eventType="touchUpInside" id="bRb-J6-oz2"/>
                                                 </connections>
                                             </button>
                                         </subviews>
@@ -122,10 +122,11 @@
                     </view>
                     <connections>
                         <outlet property="activityIndicator" destination="eo8-Dh-IBc" id="PCs-xk-yrp"/>
-                        <outlet property="filmImage" destination="I3h-Z4-GTN" id="cgL-2x-MqH"/>
-                        <outlet property="indexOfQuestion" destination="XVe-XP-VPf" id="Gc6-jv-8Qj"/>
-                        <outlet property="questionLabel" destination="iEv-Jq-1dD" id="Uiy-F7-wmp"/>
-                        <outlet property="questionRating" destination="Bbc-rl-cPl" id="qKy-XW-Ifs"/>
+                        <outlet property="counterLabel" destination="XVe-XP-VPf" id="VF5-j7-hCS"/>
+                        <outlet property="imageView" destination="I3h-Z4-GTN" id="CUs-nP-ad0"/>
+                        <outlet property="noButton" destination="hho-jC-6xX" id="yuR-BA-fOq"/>
+                        <outlet property="textLabel" destination="Bbc-rl-cPl" id="cQW-0D-mnq"/>
+                        <outlet property="yesButton" destination="mG3-pA-jkT" id="qvo-ui-6Vd"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>

@@ -12,6 +12,7 @@
 		50285A642EC6745700DA790E /* QuizResultsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50285A632EC6745500DA790E /* QuizResultsViewModel.swift */; };
 		50285A662EC6746300DA790E /* QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50285A652EC6746100DA790E /* QuizQuestion.swift */; };
 		5041E2902EC9F86000A0C5BE /* QuestionFactoryProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5041E28F2EC9F85C00A0C5BE /* QuestionFactoryProtocol.swift */; };
+		5086F4E22F01D7490081030C /* MovieQuizViewControllerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5086F4E12F01D7460081030C /* MovieQuizViewControllerProtocol.swift */; };
 		50B4D5BA2EAC079C000DA76E /* YS Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 50B4D5B82EAC079C000DA76E /* YS Display-Bold.ttf */; };
 		50B4D5BB2EAC079C000DA76E /* YS Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 50B4D5B92EAC079C000DA76E /* YS Display-Medium.ttf */; };
 		50C98B442EF352A100704470 /* NetworkClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50C98B432EF3529D00704470 /* NetworkClient.swift */; };
@@ -36,6 +37,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		5086F4EB2F01D87E0081030C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AD1ABAA62831907B00B3E448 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD1ABAAD2831907B00B3E448;
+			remoteInfo = MovieQuiz;
+		};
 		50CF45002EFAC08E00A7EC31 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AD1ABAA62831907B00B3E448 /* Project object */;
@@ -58,6 +66,8 @@
 		50285A632EC6745500DA790E /* QuizResultsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizResultsViewModel.swift; sourceTree = "<group>"; };
 		50285A652EC6746100DA790E /* QuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizQuestion.swift; sourceTree = "<group>"; };
 		5041E28F2EC9F85C00A0C5BE /* QuestionFactoryProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactoryProtocol.swift; sourceTree = "<group>"; };
+		5086F4E12F01D7460081030C /* MovieQuizViewControllerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieQuizViewControllerProtocol.swift; sourceTree = "<group>"; };
+		5086F4E72F01D87E0081030C /* PresenterTest.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PresenterTest.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		50B4D5B82EAC079C000DA76E /* YS Display-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Bold.ttf"; sourceTree = "<group>"; };
 		50B4D5B92EAC079C000DA76E /* YS Display-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Medium.ttf"; sourceTree = "<group>"; };
 		50C98B432EF3529D00704470 /* NetworkClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkClient.swift; sourceTree = "<group>"; };
@@ -86,11 +96,19 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		5086F4E82F01D87E0081030C /* PresenterTest */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = PresenterTest; sourceTree = "<group>"; };
 		50CF44FD2EFAC08E00A7EC31 /* MovieQuizTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = MovieQuizTests; sourceTree = "<group>"; };
 		50E8BB052EFDD42300BD6D58 /* MovieQuizUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = MovieQuizUITests; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		5086F4E42F01D87E0081030C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		50CF44F92EFAC08E00A7EC31 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -149,6 +167,7 @@
 		6113423A2B701CF8003FC2A4 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				5086F4E12F01D7460081030C /* MovieQuizViewControllerProtocol.swift */,
 				50E8BB0F2F0177EA00BD6D58 /* MovieQuizPresenter.swift */,
 				50C98B472EF5B0F000704470 /* MoviesLoader.swift */,
 				50C98B432EF3529D00704470 /* NetworkClient.swift */,
@@ -187,6 +206,7 @@
 				AD1ABAB02831907B00B3E448 /* MovieQuiz */,
 				50CF44FD2EFAC08E00A7EC31 /* MovieQuizTests */,
 				50E8BB052EFDD42300BD6D58 /* MovieQuizUITests */,
+				5086F4E82F01D87E0081030C /* PresenterTest */,
 				AD1ABAAF2831907B00B3E448 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -197,6 +217,7 @@
 				AD1ABAAE2831907B00B3E448 /* MovieQuiz.app */,
 				50CF44FC2EFAC08E00A7EC31 /* MovieQuizTests.xctest */,
 				50E8BB042EFDD42300BD6D58 /* MovieQuizUITests.xctest */,
+				5086F4E72F01D87E0081030C /* PresenterTest.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -228,6 +249,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5086F4E62F01D87E0081030C /* PresenterTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5086F4ED2F01D87E0081030C /* Build configuration list for PBXNativeTarget "PresenterTest" */;
+			buildPhases = (
+				5086F4E32F01D87E0081030C /* Sources */,
+				5086F4E42F01D87E0081030C /* Frameworks */,
+				5086F4E52F01D87E0081030C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5086F4EC2F01D87E0081030C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5086F4E82F01D87E0081030C /* PresenterTest */,
+			);
+			name = PresenterTest;
+			packageProductDependencies = (
+			);
+			productName = PresenterTest;
+			productReference = 5086F4E72F01D87E0081030C /* PresenterTest.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		50CF44FB2EFAC08E00A7EC31 /* MovieQuizTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 50CF45042EFAC08E00A7EC31 /* Build configuration list for PBXNativeTarget "MovieQuizTests" */;
@@ -302,6 +346,10 @@
 				LastUpgradeCheck = 2600;
 				ORGANIZATIONNAME = "";
 				TargetAttributes = {
+					5086F4E62F01D87E0081030C = {
+						CreatedOnToolsVersion = 26.2;
+						TestTargetID = AD1ABAAD2831907B00B3E448;
+					};
 					50CF44FB2EFAC08E00A7EC31 = {
 						CreatedOnToolsVersion = 26.2;
 						TestTargetID = AD1ABAAD2831907B00B3E448;
@@ -331,11 +379,19 @@
 				AD1ABAAD2831907B00B3E448 /* MovieQuiz */,
 				50CF44FB2EFAC08E00A7EC31 /* MovieQuizTests */,
 				50E8BB032EFDD42300BD6D58 /* MovieQuizUITests */,
+				5086F4E62F01D87E0081030C /* PresenterTest */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		5086F4E52F01D87E0081030C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		50CF44FA2EFAC08E00A7EC31 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -365,6 +421,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		5086F4E32F01D87E0081030C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		50CF44F82EFAC08E00A7EC31 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -389,6 +452,7 @@
 				5041E2902EC9F86000A0C5BE /* QuestionFactoryProtocol.swift in Sources */,
 				50EBF7212ED0FDBD00886FC0 /* QuestionFactoryDelegate.swift in Sources */,
 				50EBF7592EE2319200886FC0 /* GameResult.swift in Sources */,
+				5086F4E22F01D7490081030C /* MovieQuizViewControllerProtocol.swift in Sources */,
 				50C98B442EF352A100704470 /* NetworkClient.swift in Sources */,
 				50C98B482EF5B0FA00704470 /* MoviesLoader.swift in Sources */,
 				50EBF7292EDA3A6B00886FC0 /* AlertModel.swift in Sources */,
@@ -410,6 +474,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		5086F4EC2F01D87E0081030C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD1ABAAD2831907B00B3E448 /* MovieQuiz */;
+			targetProxy = 5086F4EB2F01D87E0081030C /* PBXContainerItemProxy */;
+		};
 		50CF45012EFAC08E00A7EC31 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = AD1ABAAD2831907B00B3E448 /* MovieQuiz */;
@@ -442,6 +511,55 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		5086F4EE2F01D87E0081030C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.yandex.practicum.PresenterTest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MovieQuiz.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MovieQuiz";
+			};
+			name = Debug;
+		};
+		5086F4EF2F01D87E0081030C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ru.yandex.practicum.PresenterTest;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MovieQuiz.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MovieQuiz";
+			};
+			name = Release;
+		};
 		50CF45022EFAC08E00A7EC31 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -721,6 +839,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		5086F4ED2F01D87E0081030C /* Build configuration list for PBXNativeTarget "PresenterTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5086F4EE2F01D87E0081030C /* Debug */,
+				5086F4EF2F01D87E0081030C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		50CF45042EFAC08E00A7EC31 /* Build configuration list for PBXNativeTarget "MovieQuizTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
