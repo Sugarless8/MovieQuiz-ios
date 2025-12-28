@@ -11,7 +11,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     }
     private let presenter = MovieQuizPresenter()
     private var questionFactory: QuestionFactoryProtocol?
-    private var currentQuestion: QuizQuestion?
+    
     
     
     private func show(quiz: QuizStepViewModel) {
@@ -24,7 +24,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
         filmImage.layer.borderColor = UIColor.clear.cgColor
     }
     
-    private func showAnswerResult(isCorrect: Bool) {
+     func showAnswerResult(isCorrect: Bool) {
         filmImage.layer.borderWidth = 8
         filmImage.layer.cornerRadius = 20
         filmImage.layer.borderColor = definingBorderColor(isCorrect)
@@ -45,7 +45,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     }
     
     private func restartGame() {
-        presenter.currentQuestionIndex = 0
+        presenter.resetQuestionIndex()
         correctAnswers = 0
         filmImage.layer.borderWidth = 0
         questionFactory?.requestNextQuestion()
@@ -117,7 +117,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        presenter.viewController = self
         filmImage.layer.cornerRadius = 20
         questionFactory = QuestionFactory(moviesLoader: MoviesLoader(), delegate: self)
         statisticService = StatisticService()
@@ -130,7 +130,7 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
     func didReceiveNextQuestion(question: QuizQuestion?) {
         guard let question else { return }
 
-        currentQuestion = question
+        presenter.currentQuestion = question
         let viewModel = presenter.convert(model: question)
         DispatchQueue.main.async { [weak self] in
             self?.show(quiz: viewModel)
@@ -148,14 +148,11 @@ final class MovieQuizViewController: UIViewController, QuestionFactoryDelegate {
         
     // MARK: - Buttons
     
-    @IBAction private func positiveAnswer(_ sender: Any) {
-        guard let currentQuestion, !isAnswering else { return }
-        isAnswering = true
-        showAnswerResult(isCorrect: currentQuestion.correctAnswer == true)
+    @IBAction private func positiveAnswer(_ sender: UIButton) {
+        presenter.positiveAnswer()
     }
-    @IBAction private func negativeAnswer(_ sender: Any) {
-        guard let currentQuestion, !isAnswering else { return }
-        isAnswering = true
-        showAnswerResult(isCorrect: currentQuestion.correctAnswer == false)
+    
+    @IBAction private func negativeAnswer(_ sender: UIButton) {
+        presenter.negativeAnswer()
     }
 }

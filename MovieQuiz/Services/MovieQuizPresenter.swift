@@ -7,6 +7,8 @@
 import UIKit
 
 final class MovieQuizPresenter {
+    var currentQuestion: QuizQuestion?
+    weak var viewController: MovieQuizViewController?
     private var currentQuestionIndex: Int = 0
     let questionsAmount: Int = 10
     func isLastQuestion() -> Bool {
@@ -27,5 +29,14 @@ final class MovieQuizPresenter {
             questionNumber: "\(currentQuestionIndex + 1)/\(questionsAmount)"
         )
     }
-
+    func positiveAnswer() {
+        guard let currentQuestion = currentQuestion else { return }
+        let givenAnswer = true
+        viewController?.showAnswerResult(isCorrect: givenAnswer == currentQuestion.correctAnswer)
+    }
+    func negativeAnswer() {
+        guard let currentQuestion = currentQuestion else { return }
+        let givenAnswer = false
+        viewController?.showAnswerResult(isCorrect: givenAnswer == currentQuestion.correctAnswer)
+    }
 }
