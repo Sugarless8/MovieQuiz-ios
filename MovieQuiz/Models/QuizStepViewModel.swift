@@ -8,6 +8,6 @@ import UIKit
 
 struct QuizStepViewModel {
     let image: UIImage
-    let text: String
+    let question: String
     let questionNumber: String
 }
